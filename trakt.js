@@ -7,7 +7,7 @@
                                                                                                                         
                                                                                                                          
                                                                                                                         
-     if(ma.indexOf('criticsScore') >= 0 || ma.indexOf('audienceScore') >= 0) {tebe.empty();$('.tmt-top2').remove();}       
+     if(ma.indexOf('criticsScore') >= 0 || ma.indexOf('audienceScore') >= 0) {tebe.empty();$('.tmt-top2').remove();}      
                                                                                                                         
        let tomet55="";          if(ma.indexOf('criticsScore') >= 0) { const bb5za=ma.split('criticsScore'); const bb250a=bb5za[1].split('scorePercent":"');const bb250a2z=bb250a[1].split('"');baba=bb250a2z[0];   
                                                                   

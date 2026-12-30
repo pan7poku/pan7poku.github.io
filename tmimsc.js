@@ -130,10 +130,10 @@ Promise.all([Promise.all(fetchPromises), Promise.all(fetchPromises2)])
    })  .catch(err => {
     tscrvv.append(errosm2);tscrvv.fadeIn(200); pp2.hide();    });
  $(document).on('click', '.treggen9', function () {$(this).toggle();$(this).parent().find(".genben5").show(200); });   $('.alpoc65a5').click(function() { $('.reveve895').animate({ scrollLeft: '-=200' }, 300);});$('.alpoc65b5').click(function() {  $('.reveve895').animate({ scrollLeft: '+=200' }, 300); }); $('.alpoc65a52').click(function() { $('.reveve895zz').animate({ scrollLeft: '-=200' }, 300);});$('.alpoc65b52').click(function() {  $('.reveve895zz').animate({ scrollLeft: '+=200' }, 300); }); } };
-$(document).on('click', '.imdbbox3, .review-itt02', function(e){   if (!$(e.target).closest('.imdbbox3 a').length) {
+/*$(document).on('click', '.imdbbox3, .review-itt02', function(e){   if (!$(e.target).closest('.imdbbox3 a').length) {
    const ber = $(".sabu777obZZ, .revhatpp2, .revhatpp, .sabu777ZZ, .delreeev");$(".menu-dbb1, #ad-bottom-f1ads, #ad-bottom-pc0").hide(200);  $('body').addClass('sccansell');ber.fadeIn(500);   }  });                 
     $(document).one('click', '.imdbbox3, .review-itt02', function(e){   if (!$(e.target).closest('.imdbbox3 a').length) {
-   const ber = $(".sabu777obZZ, .revhatpp2, .revhatpp, .sabu777ZZ, .delreeev");$(".menu-dbb1, #ad-bottom-f1ads, #ad-bottom-pc0").hide(200);  $('body').addClass('sccansell');ber.fadeIn(200); revimim();        }  });
+   const ber = $(".sabu777obZZ, .revhatpp2, .revhatpp, .sabu777ZZ, .delreeev");$(".menu-dbb1, #ad-bottom-f1ads, #ad-bottom-pc0").hide(200);  $('body').addClass('sccansell');ber.fadeIn(200); revimim();        }  });*/
                     $(document).on('click', '.tomachik, .review-itt03', function(e){   if (!$(e.target).closest('.tmt-top2 a').length) {
    const ber = $(".sabu777obZZ, .revhatpp2, .revhatppTT, .sabu777ZZ, .delreeev");$(".menu-dbb1, #ad-bottom-f1ads, #ad-bottom-pc0").hide(200);  $('body').addClass('sccansell');ber.fadeIn(500);    }  }); 
   $(document).one('click', '.tomachik', function(e){   if (!$(e.target).closest('.tmt-top2 a').length) {

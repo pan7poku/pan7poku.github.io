@@ -64,25 +64,35 @@ var revimim = function () {
           let u1pp = (u1 === undefined || u1 === null) ? "dspp10" : "";
           let u6 = "";
 
-          const bab1 = u7
-            .replace(/\?/g, ".")
-            .replace(/!/g, ".")
-            .replace(/\r?\n|\r/g, " ")
-            .replace(/\s+/g, " ")
-            .trim();
+        // ① 改行を [[BR]] に一時置換してGoogle翻訳に送る
+const bab1 = u7
+  .replace(/\r\n|\r/g, "\n")
+  .replace(/\n{3,}/g, "\n\n")
+  .replace(/\n/g, " [[BR]] ")
+  .trim();
 
-          const url2zz =
-            "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ja&dt=t&q=" +
-            encodeURIComponent(bab1);
+const url2zz =
+  "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ja&dt=t&q=" +
+  encodeURIComponent(bab1);
 
-          const p = fetch(url2zz)
-            .then((r) => r.json())
-            .then((d) => {
-              const u11 = extractTranslatedText(d);
+const p = fetch(url2zz)
+  .then((r) => r.json())
+  .then((d) => {
+    // ② 翻訳結果の [[BR]] を <br> に戻す
+    const u11 = extractTranslatedText(d)
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\s*\[\[BR\]\]\s*/gi, "<br>");
 
-              return `
-      <article class="twit-post099"><div class="imdb-rev-sc"><div class="imdb-rev-sc-pp"><div class="imdb-rev-sc-pp2"><a href="${traktLink}" target="_blank" rel="noopener noreferrer" id="twitop21-non" class="nelinkall">${u5}</a><span class="imdb-rev-sc1bb ${u1pp}"> <span class="imdb-rev-sc1bb22"><svg class="svg-star22zz svg-pos2" data-slot="icon" fill="#FFD700" height="10" width="10" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"></path></svg>                ${u1}              </span>/10</span></div><p class="imdb-rev-sc-pp3 transdef55"></p></div><div class="imdb-rev-sc1"><div class="imdb-rev-sc2"></div><div class="imdb-rev-sc3"></div></div></div><div class="imdb-trans-0"><div class="imdb-trans-01">このレビューを翻訳する <svg class="sv-cas-85 svg-pos2" data-slot="icon" fill="none" height="15" width="15" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"></path></svg></div><div class="imdb-trans-02 transdef55-off"><div class="imdb-trans-02-in transdef55-off"></div><p class="imdb-trans-02bb">powered by Google 翻訳</p></div></div><div class="twit-post0-body transdef55-off"><div class="twit-post0-body-trere"><div class="transdef55-off"><div style="font-weight:400;">${u11}</div><div id="secgen55aa2" class="genben5bb"><p class="treggen9">原文を表示</p><div id="secgen552" class="genben5"><div id="retrans903">${u7}</div><div id="retrans90">再翻訳</div><div id="retrans902"><div class="imdb-trans-02bb">powered by Google 翻訳</div></div></div></div></div></div><div style="height:20px;"></div><p class="twit-post5">${u6}</p></div></article>`;
-            })
+    // ③ 原文も \n を <br> に変換する
+    const u7Html = u7
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\r?\n/g, "<br>");
+
+    return `
+      <article class="twit-post099"><div class="imdb-rev-sc"><div class="imdb-rev-sc-pp"><div class="imdb-rev-sc-pp2"><a href="${traktLink}" target="_blank" rel="noopener noreferrer" id="twitop21-non" class="nelinkall">${u5}</a><span class="imdb-rev-sc1bb ${u1pp}"> <span class="imdb-rev-sc1bb22"><svg class="svg-star22zz svg-pos2" data-slot="icon" fill="#FFD700" height="10" width="10" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"></path></svg>                ${u1}              </span>/10</span></div><p class="imdb-rev-sc-pp3 transdef55"></p></div><div class="imdb-rev-sc1"><div class="imdb-rev-sc2"></div><div class="imdb-rev-sc3"></div></div></div><div class="imdb-trans-0"><div class="imdb-trans-01">このレビューを翻訳する <svg class="sv-cas-85 svg-pos2" data-slot="icon" fill="none" height="15" width="15" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"></path></svg></div><div class="imdb-trans-02 transdef55-off"><div class="imdb-trans-02-in transdef55-off"></div><p class="imdb-trans-02bb">powered by Google 翻訳</p></div></div><div class="twit-post0-body transdef55-off"><div class="twit-post0-body-trere"><div class="transdef55-off"><div style="font-weight:400;">${u11}</div><div id="secgen55aa2" class="genben5bb"><p class="treggen9">原文を表示</p><div id="secgen552" class="genben5"><div id="retrans903">${u7Html}</div><div id="retrans90">再翻訳</div><div id="retrans902"><div class="imdb-trans-02bb">powered by Google 翻訳</div></div></div></div></div></div><div style="height:20px;"></div><p class="twit-post5">${u6}</p></div></article>`;
+  })
             .catch((err) => {
               console.error("翻訳エラー:", err);
               return "";

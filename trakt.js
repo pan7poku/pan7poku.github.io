@@ -7,7 +7,7 @@
                                                                                                                         
                                                                                                                          
                                                                                                                         
-     if(ma.indexOf('criticsScore') >= 0 || ma.indexOf('audienceScore') >= 0) {tebe.empty();$('.tmt-top2').remove();}      
+     if(ma.indexOf('criticsScore') >= 0 || ma.indexOf('audienceScore') >= 0) {tebe.empty();$('.tmt-top2').remove();}       
                                                                                                                         
        let tomet55="";          if(ma.indexOf('criticsScore') >= 0) { const bb5za=ma.split('criticsScore'); const bb250a=bb5za[1].split('scorePercent":"');const bb250a2z=bb250a[1].split('"');baba=bb250a2z[0];   
                                                                   
@@ -22,6 +22,7 @@
     const errosm = '<div id="errorpepe" class="errorpepe22">No Data<br />レビューを再取得してみる場合はここをクリック</div>';
 const imegg = "<img class='gg789' loading='lazy' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiiteO1hDCew_8rQ4im4yy_Qc96zDm08iSBLc1ecxyFUec9q2jcASyslOd6lh8JLpecgndclMgVVV5rr92s4yp3Vsg0uE97tbdcABpdJjhw7aDkj48TFcGlr9tFiPFnS9rmu7blP7s_0ks/s64-no/?authuser=0'/>";
 
+
 var revimim = function () {
   let flem5im7 = "";
   const ppp = $("#reviewtapz-body2");
@@ -33,13 +34,16 @@ var revimim = function () {
   const workerUrl = "https://imdbv2.getfreax.workers.dev/";
   const url = `${workerUrl}?tt=${encodeURIComponent(flem5im7)}`;
 
-  const traktLink = "https://trakt.tv/search/imdb/" + encodeURIComponent(flem5im7);
+  // フォールバック用の検索URL
+  const fallbackTraktLink = "https://trakt.tv/search?query=" + encodeURIComponent(flem5im7);
 
   fetch(url)
     .then(out => out.json())
     .then(response => {
       const op = response.comments || [];
       const re7 = op.length;
+      // Workerから返ってきた正規URLを使用（なければ検索URL）
+      const traktLink = response.traktUrl || fallbackTraktLink;
 
       if (re7 === 0) {
         ppp.append(errosm);
